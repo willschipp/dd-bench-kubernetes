@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pvc-dd-test
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: pvc-dd-test
+        image: ghcr.io/willschipp/dd-bench-kubernetes:latest
+        volumeMounts:
+        - name: test-volume
+          mountPath: /mnt/test
+      volumes:
+      - name: test-volume
+        persistentVolumeClaim:
+          claimName: your-pvc-name-here
