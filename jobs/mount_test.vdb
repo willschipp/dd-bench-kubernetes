@@ -1,0 +1,9 @@
+hd=default,vdbench=/path/to/vdbench,direct=default
+
+hd=host1,system=localhost
+
+fsd=fsd1,anchor=/mnt/testpoint,depth=1,width=1,files=4,size=10g,openflag=o_direct
+
+fwd=fwd1,fsd=fsd1,host=host1,fileio=random,operation=write,xfersize=4k,fileselect=random,threads=4
+
+rd=rd1,fwd=fwd1,fwdrate=max,format=yes,elapsed=120,interval=10
